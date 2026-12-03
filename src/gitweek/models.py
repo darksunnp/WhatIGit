@@ -27,7 +27,7 @@ class DayCount:
 
 
 @dataclass(frozen=True)
-class Weeksummary:
+class WeekSummary:
     start: datetime
     end : datetime
     total_commits : int

@@ -1,6 +1,6 @@
 from datetime import date, datetime, timedelta
 
-from gitweek.models import Commit, DayCount, Weeksummary
+from gitweek.models import Commit, DayCount, WeekSummary
 
 
 def filter_by_author(commits,emails) -> list[Commit]:
@@ -14,7 +14,7 @@ def filter_by_author(commits,emails) -> list[Commit]:
     return final_commits
 
 
-def summarize(commits,start,end) -> Weeksummary:
+def summarize(commits,start,end) -> WeekSummary:
     total_commits = len(commits)
     lines_added = 0
     lines_deleted = 0
@@ -33,7 +33,7 @@ def summarize(commits,start,end) -> Weeksummary:
         if day_count.commits > 0:
             active_days += 1
 
-    return Weeksummary(
+    return WeekSummary(
         start=start,
         end=end,
         total_commits=total_commits,
