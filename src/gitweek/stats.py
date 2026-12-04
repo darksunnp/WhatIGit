@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta
 from gitweek.models import Commit, DayCount, WeekSummary
 
 
-def filter_by_author(commits,emails) -> list[Commit]:
+def filter_by_author(commits, emails) -> list[Commit]:
     temp = []
     for email in emails:
         temp.append(email.lower())
@@ -14,7 +14,7 @@ def filter_by_author(commits,emails) -> list[Commit]:
     return final_commits
 
 
-def summarize(commits,start,end) -> WeekSummary:
+def summarize(commits, start, end) -> WeekSummary:
     total_commits = len(commits)
     lines_added = 0
     lines_deleted = 0
@@ -23,7 +23,7 @@ def summarize(commits,start,end) -> WeekSummary:
     for commit in commits:
         active_repos.add(commit.repo)
         for change in commit.files:
-            files_touched.add((commit.repo,change.path))
+            files_touched.add((commit.repo, change.path))
             lines_added += change.added
             lines_deleted += change.deleted
 
@@ -47,9 +47,7 @@ def summarize(commits,start,end) -> WeekSummary:
     )
 
 
-def _count_per_day(
-    commits: list[Commit], start: datetime, end: datetime
-) -> tuple[DayCount, ...]:
+def _count_per_day(commits: list[Commit], start: datetime, end: datetime) -> tuple[DayCount, ...]:
     counts: dict[date, int] = {}
     for day in _days_in_window(start, end):
         counts[day] = 0
@@ -71,6 +69,7 @@ def _days_in_window(start: datetime, end: datetime) -> list[date]:
         days.append(day)
         day += timedelta(days=1)
     return days
+
 
 def _busiest_day(per_day: tuple[DayCount, ...]) -> date | None:
     best_day = None

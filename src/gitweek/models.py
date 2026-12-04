@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime,date
+from datetime import datetime, date
 
 
 @dataclass(frozen=True)
@@ -20,23 +20,22 @@ class Commit:
     subject: str
     files: tuple[FileChange, ...]
 
+
 @dataclass(frozen=True)
 class DayCount:
     day: date
-    commits : int
+    commits: int
 
 
 @dataclass(frozen=True)
 class WeekSummary:
     start: datetime
-    end : datetime
-    total_commits : int
-    active_repos : int
+    end: datetime
+    total_commits: int
+    active_repos: int
     active_days: int
-    lines_added : int
-    lines_deleted : int
-    files_touched : int
-    commits_per_day: tuple[DayCount,...]
-    busiest_day : date | None
-
-
+    lines_added: int
+    lines_deleted: int
+    files_touched: int
+    commits_per_day: tuple[DayCount, ...]
+    busiest_day: date | None
