@@ -107,3 +107,27 @@ def collect(repo: str, start: datetime, end: datetime) -> list[Commit]:
         if start <= commit.authored_at < end:
             temp_list.append(commit)
     return temp_list
+
+
+def repo_root(path) -> str:
+    try:
+        temp = run_git(["rev-parse","--show-toplevel"],path)
+    except GitweekError as err:
+        if "not installed" in str(err):
+            raise
+        raise GitweekError(f"{path} is not inside a git repository") from err
+    return temp.strip()
+
+def global_email() -> str | None:
+    try:
+        temp = run_git(["config", "--global","user.email"],".")
+        temp = temp.strip()
+        if temp == "":
+            return None
+        else:
+            return temp
+    except GitweekError as err:
+        return None
+
+
+    

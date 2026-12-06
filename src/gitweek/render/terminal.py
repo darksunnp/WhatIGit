@@ -50,5 +50,5 @@ def render(summary: WeekSummary, console: Console) -> None:
             if per_day.day == summary.busiest_day:
                 busy_day_count = per_day.commits
         console.print(
-            f"Busiest day: {summary.busiest_day:%a %d %b} ({plural(busy_day_count, 'commit')} "
+            f"Busiest day: {summary.busiest_day:%a %d %b} ({plural(busy_day_count, 'commit')})"
         )

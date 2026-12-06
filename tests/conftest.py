@@ -54,10 +54,12 @@ class RepoBuilder:
         *,
         date: str = DEFAULT_DATE,
         committer_date: str | None = None,
+        email: str | None = None,
     ) -> str:
         """Write files, stage everything, commit, and return the new sha.
 
         `date` is the author date. `committer_date` defaults to the same value.
+        `email` commits as someone else; by default the repo's ada@example.com.
         """
         for name, content in (files or {}).items():
             target = self.path / name
@@ -76,6 +78,8 @@ class RepoBuilder:
         env = dict(os.environ)
         env["GIT_AUTHOR_DATE"] = date
         env["GIT_COMMITTER_DATE"] = committer_date or date
+        if email is not None:
+            env["GIT_AUTHOR_EMAIL"] = email
         for args in (["add", "-A"], ["commit", "-q", "--allow-empty", "-F", str(message_file)]):
             subprocess.run(["git", *args], cwd=self.path, env=env, capture_output=True, check=True)
         return self.git("rev-parse", "HEAD").strip()
