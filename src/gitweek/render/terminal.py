@@ -25,16 +25,16 @@ def render(summary: WeekSummary, console: Console) -> None:
     first_day = summary.commits_per_day[0].day
     last_day = summary.commits_per_day[-1].day
     lines = [
-    f"{first_day:%a %d %b} to {last_day:%a %d %b %Y}",
-    f"{plural(summary.total_commits, 'commit')} | "
-    f"{summary.active_days} of {len(summary.commits_per_day)} days active | "
-    f"{plural(summary.active_repos, 'repo')}",
-    f"+{summary.lines_added} / -{summary.lines_deleted} lines | "
-    f"{plural(summary.files_touched, 'file')} touched",
+        f"{first_day:%a %d %b} to {last_day:%a %d %b %Y}",
+        f"{plural(summary.total_commits, 'commit')} | "
+        f"{summary.active_days} of {len(summary.commits_per_day)} days active | "
+        f"{plural(summary.active_repos, 'repo')}",
+        f"+{summary.lines_added} / -{summary.lines_deleted} lines | "
+        f"{plural(summary.files_touched, 'file')} touched",
     ]
     console.print(Panel("\n".join(lines), title="gitweek"))
     if summary.total_commits == 0:
-            console.print("No commits in this window.")
+        console.print("No commits in this window.")
     temp = []
     for per_day in summary.commits_per_day:
         temp.append(per_day.commits)
