@@ -53,8 +53,8 @@ gitweek path/to/repo
 gitweek --help
 ```
 
-[!WARNING]
-Run these commands inside a repo where you have made commits otherwise it will show an empty week.
+> [!WARNING]
+> Run these commands inside a repo where you have made commits otherwise it will show an empty week.
 
 ## How it finds your commits
 
