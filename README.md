@@ -11,6 +11,26 @@ While the project is called WhatIGit the commands use gitweek.
 - Git
 
 ## Install
+- If you have not installed uv or pipx install (Either works )
+```bash
+uv install
+pipx install
+```
+
+- Installing
+```bash
+uv tool install git+https://github.com/darksunnp/WhatIGit
+```
+
+- Checking if installed
+```bash
+gitweek --help
+```
+
+- Try once without installing
+```bash
+uvx --from git+https://github.com/darksunnp/WhatIGit gitweek
+```
 
 ## Usage
 
