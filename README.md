@@ -13,13 +13,15 @@ While the project is called WhatIGit the commands use gitweek.
 ## Install
 - If you have not installed uv or pipx install (Either works )
 ```bash
-uv install
-pipx install
+uv: https://docs.astral.sh/uv/getting-started/installation/
+pipx: https://pipx.pypa.io/stable/installation/
 ```
 
 - Installing
 ```bash
 uv tool install git+https://github.com/darksunnp/WhatIGit
+#OR
+pipx install git+https://github.com/darksunnp/WhatIGit
 ```
 
 - Checking if installed
@@ -35,11 +37,14 @@ uvx --from git+https://github.com/darksunnp/WhatIGit gitweek
 - Updating
 ```bash
 uv tool upgrade gitweek
+#OR
+pipx upgrade gitweek
 ```
 
 - Removing
 ```bash
 uv tool uninstall gitweek
+pipx uninstall gitweek
 ```
 ## Usage
 ```bash
@@ -101,7 +106,7 @@ cd WhatIGit
 uv sync
 uv run gitweek
 uv run pytest
-uv run ruff check. 
+uv run ruff check . 
 uv run ruff format .
 ```
 
@@ -111,7 +116,7 @@ uv run ruff format .
 - [ ] Markdown and JSON output
 - [ ] Streaks, languages, Busiest hours and commmit types
 - [ ] A short summary provider
-- [ ] Being able to install with pip/pipx
+- [ ] Being able to install with pip/pipx from PyPI (without the GitHub link)
 
 ## License
 [MIT](https://github.com/darksunnp/WhatIGit/blob/main/LICENSE) 
