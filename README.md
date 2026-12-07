@@ -42,6 +42,19 @@ uv tool upgrade gitweek
 uv tool uninstall gitweek
 ```
 ## Usage
+```bash
+# The repo you are currently in and want the info
+gitweek
+
+#Another repo you want to know of
+gitweek path/to/repo
+
+# All options
+gitweek --help
+```
+
+[!WARNING]
+Run these commands inside a repo where you have made commits otherwise it will show an empty week.
 
 ## How it finds your commits
 
