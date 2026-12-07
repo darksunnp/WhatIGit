@@ -57,7 +57,7 @@ gitweek --help
 > Run these commands inside a repo where you have made commits otherwise it will show an empty week.
 
 ## How it finds your commits
-- It finds your commits using your author email which needs to march your global git email
+- It finds your commits using your author email which needs to match your global git email
 
 - How to see your email
 ```bash
@@ -83,6 +83,27 @@ git log --format=%ae -5
 - Author date is tracked so no rebased old work is counted
 
 ## Development
+- Project layout
+* src/gitweek/
+  * cli.py
+  * git.py
+  * window.py
+  * stats.py
+  * models.py
+  * errors.py
+  * render/
+    * terminal.py
+
+- If you want to change the code or run the tests
+```bash
+git clone https://github.com/darksunnp/WhatIGit
+cd WhatIGit
+uv sync
+uv run gitweek
+uv run pytest
+uv run ruff check. 
+uv run ruff format .
+```
 
 ## Roadmap
 
