@@ -32,6 +32,15 @@ gitweek --help
 uvx --from git+https://github.com/darksunnp/WhatIGit gitweek
 ```
 
+- Updating
+```bash
+uv tool upgrade gitweek
+```
+
+- Removing
+```bash
+uv tool uninstall gitweek
+```
 ## Usage
 
 ## How it finds your commits
