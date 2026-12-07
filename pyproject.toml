@@ -1,6 +1,6 @@
 [project]
 name = "gitweek"
-version = "0.1.0"
+version = "0.1.1"
 description = "Summarize your Git activity for the past week, across one repo or a whole folder of them."
 readme = "README.md"
 license = "MIT"
