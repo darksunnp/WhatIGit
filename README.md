@@ -7,7 +7,7 @@ A CLI that summarizes your Git activity for the week
 While the project is called WhatIGit the commands use gitweek.
 
 ## Requirements
-- Python 3.11
+- Python 3.11 or newer
 - Git
 
 ## Install
@@ -106,6 +106,12 @@ uv run ruff format .
 ```
 
 ## Roadmap
+- [x] one repo output for the last 7 days
+- [] Scanning whole folders for repos and a config file for several emails
+- [] Markdown and JSON output
+- [] Streaks, languages, Busiest hours and commmit types
+- [] A short summary provider
+- [] Being able to install with pip/pipx
 
 ## License
 [MIT](https://github.com/darksunnp/WhatIGit/blob/main/LICENSE) 
