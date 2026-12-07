@@ -1,0 +1,43 @@
+name: Release
+
+# Runs only when you publish a release on GitHub (Releases -> Draft a new release).
+on:
+  release:
+    types: [published]
+
+jobs:
+  pypi:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/gitweek/
+    permissions:
+      # Lets PyPI confirm this upload really comes from this repo and workflow
+      # (trusted publishing), so no password or token is needed.
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check the tag matches the version in pyproject.toml
+        run: |
+          version="$(uv version --short)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Release tag is $GITHUB_REF_NAME but pyproject.toml says $version."
+            echo "Change one of them so they match, e.g. tag v$version."
+            exit 1
+          fi
+
+      - name: Lint and test
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pytest -q
+
+      - name: Build
+        run: uv build
+
+      - name: Publish
+        run: uv publish --trusted-publishing always
