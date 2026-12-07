@@ -57,6 +57,24 @@ gitweek --help
 > Run these commands inside a repo where you have made commits otherwise it will show an empty week.
 
 ## How it finds your commits
+- It finds your commits using your author email which needs to march your global git email
+
+- How to see your email
+```bash
+git config --global user.email
+```
+
+- How to set it (if you havent or needs to be changed)
+```bash
+git config --global user.email "you@example.com"
+```
+
+- Debugging
+```bash
+# How to know which emails your commits actually used
+git log --format=%ae -5
+#This prints the email of last 5 commits
+```
 
 ## What counts as "this week"
 - Today + 6 past days in your local time
