@@ -39,4 +39,3 @@ def main(
         Console(stderr=True).print(f"Error: {err}", style="bold red", markup=False)
         raise typer.Exit(code=1) from err
     render(summary, Console())
-

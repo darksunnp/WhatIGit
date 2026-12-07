@@ -40,8 +40,9 @@ def render(summary: WeekSummary, console: Console) -> None:
         temp.append(per_day.commits)
     busiest_day = max(temp)
     for per_day in summary.commits_per_day:
+        row_bar = bar(per_day.commits, busiest_day)
         console.print(
-            f"  {per_day.day:%a %d}  [green]{bar(per_day.commits, busiest_day):<{BAR_WIDTH}}[/green]  {per_day.commits}"
+            f"  {per_day.day:%a %d}  [green]{row_bar:<{BAR_WIDTH}}[/green]  {per_day.commits}"
         )
 
     if summary.busiest_day is not None:
